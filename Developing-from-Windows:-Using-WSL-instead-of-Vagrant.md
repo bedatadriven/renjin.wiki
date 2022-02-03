@@ -10,12 +10,13 @@ To set it up do as follows:
 6. `sdk install java 8.0.322-librca` (you can do `sdk list java` first for alternatives)
 7. `sdk install maven 3.6.3` (you can do `sdk list maven` first for alternatives)
 8. `sdk install gradle 6.6.1` (you can do `sdk list gradle` first for alternatives)
-9. create a symlink to the renjin project in windows for convenience e.g. `ln -s /mnt/c/projects/renjin ~/renjin`
+9. Fork the bedatadriven/renjin git repo
+9. clone the fork e.g. `git clone git@github.com:myGithubAccount/renjin.git `
 10. create a symlink to you .m2 repository dir (so you can do ./gradlew publishToMavenLocal and also save some disk space): `mkdir ~/.m2 && ln -s /mnt/c/Users/[your username]/.m2/repository ~/.m2/repository`
 
 Now you can build the renjin project with `cd renjin && ./gradlew build`.
 
-Note: in this setup, the renjin code is cloned to a Windows folder (C:\projects\renjin in this example). The advantage of that is that you can use your normal development environment (Intellij, Eclipse or whatever) to make changes to the code. Performance is better in this case if you run WSL 1.
+Note: in this setup, the renjin code is not cloned to a Windows folder. This means that either you use a text editor, install some x client or make another clone to your windows dir and sync (`rsync -r /mnt/c/projects/renjin ~/renjin`) any changes you make in you windows IDE of choice (e.g intellij). Performance is better in this case if you run WSL 2. I have not managed to build renjin successfully (test failures) when building in a windows directory directly.
 
 - To see if you are running WSL 1 or 2 open a cmd prompt and type `wsl --list -v`
-- To change from 2 to 1 do something like `wsl --set-version Ubuntu-16.04 1`
+- To change from 1 to 2 do something like `wsl --set-version Ubuntu-16.04 2`
