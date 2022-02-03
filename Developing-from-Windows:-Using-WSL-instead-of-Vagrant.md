@@ -1,0 +1,21 @@
+An alternative to Vagrant is WSL (Windows subsystem for Linux). I have found it much faster and easier to work with than Vagrant on Windows.
+
+To set it up do as follows:
+
+1. Download the Ubuntu 16.04 WSL image from https://aka.ms/wsl-ubuntu-1604 (it is no longer available from Microsoft Store)
+2. Double click the file to install it
+3. Run `apt update && apt install make gcc-4.7 gcc-4.7-plugin-dev gfortran-4.7 g++-4.7 gcc-4.7.multilib g++-4.7-multilib unzip zip libz-dev`
+4. Install SDK Man: `curl -s "https://get.sdkman.io" | bash` (to easily switch between java versions, but if you prefer you can do `install openjdk-8-jdk maven` instead)
+5. `source ~/.sdkman/bin/sdkman-init.sh` so you dont have to close and open the wsl terminal
+6. `sdk install java 8.0.322-librca` (you can do `sdk list java` first for alternatives)
+7. `sdk install maven 3.6.3` (you can do `sdk list maven` first for alternatives)
+8. `sdk install gradle 6.6.1` (you can do `sdk list gradle` first for alternatives)
+9. create a symlink to the renjin project in windows for convenience e.g. `ln -s /mnt/c/projects/renjin ~/renjin`
+10. create a symlink to you .m2 repository dir (so you can do ./gradlew publishToMavenLocal and also save some disk space): `mkdir ~/.m2 && ln -s /mnt/c/Users/[your username]/.m2/repository ~/.m2/repository`
+
+Now you can build the renjin project with `cd renjin && ./gradlew build`.
+
+Note: in this setup, the renjin code is cloned to a Windows folder (C:\projects\renjin in this example). The advantage of that is that you can use your normal development environment (Intellij, Eclipse or whatever) to make changes to the code. Performance is better in this case if you run WSL 1.
+
+- To see if you are running WSL 1 or 2 open a cmd prompt and type `wsl --list -v`
+- To change from 2 to 1 do something like `wsl --set-version Ubuntu-16.04 1`
