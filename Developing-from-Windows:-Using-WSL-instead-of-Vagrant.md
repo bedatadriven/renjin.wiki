@@ -16,7 +16,7 @@ To set it up do as follows:
 
 Now you can build the renjin project with `cd renjin && ./gradlew build`.
 
-Note: in this setup, the renjin code is not cloned to a Windows folder. This means that either you use a text editor, install some x client or make another clone to your windows dir and sync (`rsync -r /mnt/c/projects/renjin ~/renjin`) any changes you make in you windows IDE of choice (e.g intellij). Performance is better in this case if you run WSL 2. I have not managed to build renjin successfully (test failures) when building in a windows directory directly. However, if you are running Windows Insiders preview build 20211 or later you can mount an ext4 drive from windows so you can share a common project dir, see https://devblogs.microsoft.com/commandline/access-linux-filesystems-in-windows-and-wsl-2/ for details.
+Note: in this setup, the renjin code is not cloned to a Windows folder. This means that either you use a text editor, install some x client or access the WSL linux files directly using e.g. `\\wsl$\Ubuntu-16.04\home\[your username]\renjin` from you Windows IDE / Editor of choice. Performance is better in this case if you run WSL 2. I have not managed to build renjin successfully (test failures) when building in a windows directory directly. 
 
 - To see if you are running WSL 1 or 2 open a cmd prompt and type `wsl --list -v`
 - To change from 1 to 2 do something like `wsl --set-version Ubuntu-16.04 2`
